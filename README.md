@@ -11,13 +11,30 @@
 
 - Hitokoto 一言
 
-- 常用网站导航链接（Swiper 轮播）
+- 常用网站导航链接
+
+- 一言请求超时与失败回退
+
+- 背景图加载失败/超时兜底
 
 - 移动端适配
 
 - 自定义光标动画
 
 - 壁纸背景与切换
+
+## 配置
+
+- 复制 `.env.example` 为 `.env`，修改站点名称、作者、地址、简介与建站日期。
+- 社交链接在 `src/assets/socialLinks.json` 中配置；暂不展示的账号可直接删除对应项。
+- 常用站点在 `src/assets/siteLinks.json` 中配置，`icon` 使用 Iconify 图标名称。
+
+```bash
+pnpm install
+pnpm dev
+pnpm typecheck
+pnpm build
+```
 
 ## License
 

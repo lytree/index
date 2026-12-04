@@ -15,15 +15,32 @@ export interface HitokotoResult {
   length?: number;
 }
 
+const REQUEST_TIMEOUT = 8000;
+
+const fetchJson = async <T>(url: string): Promise<T> => {
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT);
+
+  try {
+    const res = await fetch(url, { signal: controller.signal });
+    if (!res.ok) throw new Error(`Request failed with status ${res.status}`);
+    return (await res.json()) as T;
+  } finally {
+    window.clearTimeout(timeout);
+  }
+};
+
 /**
  * 获取一言数据
  */
 export const getHitokoto = async (): Promise<HitokotoResult> => {
-  const res = await fetch('https://v1.hitokoto.cn');
-  return (await res.json()) as HitokotoResult;
+  const result = await fetchJson<HitokotoResult>('https://v1.hitokoto.cn');
+  if (!result || typeof result.hitokoto !== 'string' || !result.hitokoto.trim()) {
+    throw new Error('Invalid hitokoto response');
+  }
+  return result;
 };
 
 export const getIpInfo = async (): Promise<unknown> => {
-  const res = await fetch('https://suapi.net/api/ip/ipinfo_pro');
-  return await res.json();
+  return fetchJson<unknown>('https://suapi.net/api/ip/ipinfo_pro');
 };

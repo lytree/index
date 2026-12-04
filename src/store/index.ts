@@ -22,7 +22,11 @@ const loadPersisted = (): Partial<PersistedState> => {
 
 const persistState = (state: PersistedState) => {
   if (typeof window === 'undefined') return;
-  window.localStorage.setItem(PERSIST_KEY, JSON.stringify(state));
+  try {
+    window.localStorage.setItem(PERSIST_KEY, JSON.stringify(state));
+  } catch {
+    // 隐私模式或存储配额不足时，仅保留当前会话内的状态。
+  }
 };
 
 export const useMainStore = defineStore('main', () => {
